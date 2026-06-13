@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Xentrix Technologies — Cloud & Virtualization Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060912;
+    --bg-elevated: #0d1422;
+    --bg-card: #101a2c;
+    --primary: #2196F3;
+    --accent: #4FC3F7;
+    --text: #E8EDF5;
+    --text-muted: #8B98AC;
+    --border: rgba(79, 195, 247, 0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ NAV ============ */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(6, 9, 18, 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  nav {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-wrap img {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+  }
+
+  .logo-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+  }
+
+  .logo-text span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible { color: var(--text); }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a:focus-visible::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+    padding-top: 90px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 800px 500px at 75% 15%, rgba(33, 150, 243, 0.18), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 10% 90%, rgba(79, 195, 247, 0.08), transparent 60%);
+  }
+
+  /* Comet streak — echoes the logo */
+  .streak {
+    position: absolute;
+    top: 18%;
+    right: -10%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent) 60%, #fff);
+    box-shadow: 0 0 24px 2px var(--accent);
+    transform: rotate(-8deg);
+    opacity: 0.55;
+    border-radius: 2px;
+    animation: streak-glow 6s ease-in-out infinite;
+  }
+
+  .streak::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: -4px;
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 18px 6px var(--accent);
+  }
+
+  @keyframes streak-glow {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.75; }
+  }
+
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0.5;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    background: rgba(33, 150, 243, 0.06);
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    line-height: 1.1;
+    margin-bottom: 22px;
+  }
+
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin-bottom: 36px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(33,150,243,0.35); }
+
+  .btn-secondary {
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ============ SECTION SHARED ============ */
+  section { padding: 100px 0; position: relative; }
+
+  .section-head {
+    max-width: 620px;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 14px;
+  }
+
+  .section-head p {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* divider streak between sections */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0 auto;
+    max-width: 1140px;
+  }
+
+  /* ============ ABOUT ============ */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .about-grid p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 26px 22px;
+  }
+
+  .stat-card .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  /* ============ COURSES ============ */
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .course-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(79,195,247,0.3);
+  }
+
+  .course-card:hover::before { transform: scaleX(1); }
+
+  .course-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: rgba(33,150,243,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    font-size: 1.4rem;
+  }
+
+  .course-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+  }
+
+  .course-card p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 20px;
+  }
+
+  .course-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+
+  /* ============ LABS BANNER ============ */
+  .labs-banner {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .labs-banner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(33,150,243,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .labs-banner h3 {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+    position: relative;
+  }
+
+  .labs-banner p {
+    color: var(--text-muted);
+    position: relative;
+  }
+
+  .labs-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+
+  .labs-list .item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+  }
+
+  .labs-list .item .check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(79,195,247,0.12);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  /* ============ TRAINERS ============ */
+  .trainers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .trainer-card {
+    text-align: center;
+  }
+
+  .trainer-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: #060912;
+  }
+
+  .trainer-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+  }
+
+  .trainer-role {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .trainer-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ============ YOUTUBE / SOCIAL ============ */
+  .social-section {
+    background: var(--bg-elevated);
+  }
+
+  .social-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .yt-frame {
+    aspect-ratio: 16/9;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--text-muted);
+  }
+
+  .yt-frame .play {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #FF0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.4rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .social-pill {
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 99px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .social-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ============ CONTACT ============ */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+  }
+
+  .contact-info .item {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .contact-info .icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(33,150,243,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+  }
+
+  .contact-info h4 {
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+  }
+
+  .contact-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.92rem;
+    transition: border-color 0.2s ease;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .full-row { margin-bottom: 16px; }
+
+  textarea { resize: vertical; min-height: 110px; }
+
+  .submit-btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    width: 100%;
+  }
+
+  .submit-btn:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 0 28px;
+  }
+
+  .footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+
+  .footer-brand .logo-wrap { margin-bottom: 14px; }
+
+  .footer-brand p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    max-width: 300px;
+  }
+
+  .footer-links h4 {
+    font-size: 0.88rem;
+    margin-bottom: 14px;
+    color: var(--text);
+  }
+
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    transition: color 0.2s ease;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .menu-toggle { display: block; }
+    .about-grid, .courses-grid, .trainers-grid, .social-grid, .contact-grid, .labs-banner {
+      grid-template-columns: 1fr;
+    }
+    .form-row { grid-template-columns: 1fr; }
+    section { padding: 70px 0; }
+    .footer-grid { flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .streak { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo-wrap">
+      <img src="logo.jpeg" alt="Xentrix Technologies logo" />
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#courses">Courses</a>
+      <a href="#labs">Labs</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#youtube">Community</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-toggle" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="streak"></div>
+  <div class="container">
+    <div class="hero-content">
+      <span class="eyebrow">Cloud &amp; Virtualization Training</span>
+      <h1>Learn Azure &amp; VMware <span class="grad">from engineers who run it daily</span></h1>
+      <p>Xentrix Technologies is a training initiative built by working IT professionals — VMware, Hybrid Cloud, and Azure engineers — bringing real lab environments and practical skills to the people who want them.</p>
+      <div class="hero-actions">
+        <a href="#courses" class="btn-primary">Explore courses</a>
+        <a href="#contact" class="btn-secondary">Talk to us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <span class="section-tag">Who we are</span>
+        <h2>Built by engineers, for the next generation of engineers</h2>
+        <p>Xentrix Technologies started as a simple idea: the people who solve real infrastructure problems every day should be the ones teaching it. Our team combines hands-on experience in VMware and Hybrid Cloud engineering with Azure cloud expertise, alongside backgrounds in finance and operations.</p>
+        <p>We're not a large institute — we're a small group of working professionals who believe practical, lab-driven learning gets people job-ready faster than theory alone.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <span class="num">3+</span>
+          <span class="label">Working professionals on the team</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">2</span>
+          <span class="label">Core specializations: VMware &amp; Azure</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">100%</span>
+          <span class="label">Hands-on lab access</span>
+        </div>
+        <div class="stat-card">
+          <span class="num">1</span>
+          <span class="label">Mission: real skills, real jobs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="courses">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">What we teach</span>
+      <h2>Courses designed around real infrastructure</h2>
+      <p>Every course is built around the tools and platforms our trainers use in their day-to-day jobs.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon">☁️</div>
+        <h3>Microsoft Azure Fundamentals</h3>
+        <p>Core Azure services, virtual networks, storage, identity, and governance — a strong foundation for cloud roles.</p>
+        <div class="course-tags">
+          <span class="tag">Azure</span>
+          <span class="tag">Cloud</span>
+          <span class="tag">Beginner</span>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🖥️</div>
+        <h3>VMware Virtualization</h3>
+        <p>vSphere, ESXi, vCenter administration, and day-to-day virtual infrastructure management taught by a practicing VMware engineer.</p>
+        <div class="course-tags">
+          <span class="tag">VMware</span>
+          <span class="tag">vSphere</span>
+          <span class="tag">Intermediate</span>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🔗</div>
+        <h3>Hybrid Cloud Engineering</h3>
+        <p>Connecting on-prem VMware environments with Azure — migration paths, networking, and hybrid management tools.</p>
+        <div class="course-tags">
+          <span class="tag">Hybrid Cloud</span>
+          <span class="tag">Azure Arc</span>
+          <span class="tag">Advanced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="labs">
+  <div class="container">
+    <div class="labs-banner">
+      <div>
+        <h3>Every course comes with real lab access</h3>
+        <p>No simulations or screenshots — you work inside actual VMware and Azure environments, the same tools our trainers use at their jobs. Practice configurations, troubleshoot real issues, and build a portfolio of hands-on experience.</p>
+      </div>
+      <div class="labs-list">
+        <div class="item"><span class="check">✓</span> Dedicated Azure subscriptions for practice</div>
+        <div class="item"><span class="check">✓</span> VMware vSphere lab environments</div>
+        <div class="item"><span class="check">✓</span> Guided exercises with real-world scenarios</div>
+        <div class="item"><span class="check">✓</span> 1:1 doubt-clearing with trainers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="trainers">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Your trainers</span>
+      <h2>Working professionals, teaching what they practice</h2>
+    </div>
+    <div class="trainers-grid">
+      <div class="trainer-card">
+        <div class="trainer-avatar">VM</div>
+        <h3>VMware &amp; Hybrid Cloud Engineer</h3>
+        <div class="trainer-role">Infrastructure &amp; Virtualization</div>
+        <p>Manages enterprise VMware environments and hybrid cloud setups, bringing daily real-world scenarios into the classroom.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">AZ</div>
+        <h3>Azure Cloud Engineer</h3>
+        <div class="trainer-role">Cloud &amp; DevOps</div>
+        <p>Works hands-on with Azure infrastructure, focused on practical, job-ready cloud skills for beginners and professionals.</p>
+      </div>
+      <div class="trainer-card">
+        <div class="trainer-avatar">FN</div>
+        <h3>Finance &amp; Operations</h3>
+        <div class="trainer-role">MBA · Finance &amp; Taxation</div>
+        <p>Brings business and finance expertise to support upcoming courses in finance, taxation, and operations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="youtube" class="social-section">
+  <div class="container">
+    <div class="social-grid">
+      <div>
+        <span class="section-tag">Community</span>
+        <h2>Free tech content on YouTube &amp; social media</h2>
+        <p style="color:var(--text-muted); margin: 14px 0 0;">Before you enroll, get a feel for how we teach. We share Azure and VMware walkthroughs, tips, and explainers on our channels — follow along and learn for free.</p>
+        <div class="social-links">
+          <a href="#" class="social-pill">YouTube</a>
+          <a href="#" class="social-pill">Instagram</a>
+          <a href="#" class="social-pill">LinkedIn</a>
+          <a href="#" class="social-pill">WhatsApp</a>
+        </div>
+      </div>
+      <div class="yt-frame">
+        <div class="play">▶</div>
+        <span>YouTube channel coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Get in touch</span>
+      <h2>Have questions? Reach out to us</h2>
+      <p>Tell us what you're looking to learn — we'll get back to you with course details and lab access info.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="item">
+          <div class="icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>hello@xentrixtech.com</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">📱</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p>+91 00000 00000</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Online &amp; classroom training (location to be announced)</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <form>
+          <div class="form-row">
+            <div>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="full-row">
+            <label for="course">Interested in</label>
+            <select id="course" name="course">
+              <option>Azure Fundamentals</option>
+              <option>VMware Virtualization</option>
+              <option>Hybrid Cloud Engineering</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="full-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us a bit about your background and goals"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <img src="logo.jpeg" alt="Xentrix Technologies logo" />
+        </div>
+        <p>Hands-on cloud and virtualization training from working industry professionals.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#trainers">Trainers</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#youtube">YouTube</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Xentrix Technologies. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
